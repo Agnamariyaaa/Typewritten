@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Typewritten — design tokens
+   Palette: deep ink navy background, aged-paper card, brass accent.
+   Type: Special Elite (display), IBM Plex Mono (typing/data), Inter (UI).
+   ========================================================================== */
+
+:root {
+  --ink-900: #10161d;
+  --ink-800: #1a222b;
+  --ink-700: #262f3a;
+  --paper: #f2eee2;
+  --paper-dim: #e6e0cd;
+  --brass: #c9a227;
+  --brass-bright: #e3c34d;
+  --correct: #3f7d55;
+  --error: #b8433a;
+  --ink-text: #2a251d;
+  --muted: #8b93a0;
+
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink-900);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(201, 162, 39, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(201, 162, 39, 0.05), transparent 45%);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Masthead                                                                */
+/* ---------------------------------------------------------------------- */
+
+.masthead {
+  padding: 3rem 1.5rem 0;
+  text-align: center;
+}
+
+.masthead__inner { max-width: 720px; margin: 0 auto; }
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--paper);
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 2rem;
+  letter-spacing: 0.02em;
+}
+
+.ribbon-track {
+  max-width: 720px;
+  margin: 0 auto;
+  height: 6px;
+  background: var(--ink-700);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ribbon-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+  transform-origin: left;
+  transition: width 1s linear;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Layout                                                                  */
+/* ---------------------------------------------------------------------- */
+
+.sheet {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Control deck                                                           */
+/* ---------------------------------------------------------------------- */
+
+.control-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.control-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.control-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pill-row { display: flex; gap: 0.5rem; }
+
+.pill {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--ink-700);
+  background: var(--ink-800);
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover { border-color: var(--brass); }
+
+.pill.is-active {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink-900);
+  font-weight: 600;
+}
+
+.pill:focus-visible, .btn:focus-visible, .hidden-input:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 2px;
+}
+
+.btn {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.btn--brass {
+  background: var(--brass);
+  color: var(--ink-900);
+}
+
+.btn--brass:hover { filter: brightness(1.1); }
+.btn--brass:active { transform: translateY(1px); }
+
+/* ---------------------------------------------------------------------- */
+/* Paper card — the signature element                                     */
+/* ---------------------------------------------------------------------- */
+
+.paper-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink-text);
+  border-radius: 4px;
+  padding: 2.25rem 2rem 1.5rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.08) inset;
+}
+
+.paper-card__clip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 20px;
+  background: linear-gradient(180deg, var(--brass-bright), var(--brass));
+  border-radius: 3px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.passage {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  margin: 0;
+  cursor: text;
+}
+
+.passage .char { position: relative; }
+.passage .char--correct { color: var(--correct); }
+.passage .char--incorrect {
+  color: var(--error);
+  text-decoration: underline wavy var(--error);
+}
+.passage .char--pending { color: var(--ink-text); opacity: 0.55; }
+.passage .char--current {
+  border-bottom: 2px solid var(--brass);
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% { border-color: transparent; }
+}
+
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  height: 1px;
+  width: 1px;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #6b6152;
+  margin: 1rem 0 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Odometer                                                                */
+/* ---------------------------------------------------------------------- */
+
+.odometer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ink-700);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.odometer__unit {
+  background: var(--ink-800);
+  padding: 1.1rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.odometer__value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--brass-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.odometer__label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Save deck                                                               */
+/* ---------------------------------------------------------------------- */
+
+.save-deck {
+  background: var(--ink-800);
+  border: 1px solid var(--ink-700);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.save-deck__prompt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--paper);
+}
+
+.save-deck__form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.save-deck__form input {
+  flex: 1;
+  min-width: 180px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--ink-700);
+  background: var(--ink-900);
+  color: var(--paper);
+}
+
+.save-deck__form input:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 1px;
+}
+
+.save-deck__status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--brass-bright);
+  min-height: 1em;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Ledger / leaderboard                                                    */
+/* ---------------------------------------------------------------------- */
+
+.ledger__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ledger__header h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0;
+  color: var(--paper);
+}
+
+.ledger__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.ledger__table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink-700);
+}
+
+.ledger__table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--ink-800);
+  color: var(--paper);
+}
+
+.ledger__table tr:hover td { background: var(--ink-800); }
+
+.ledger__empty td { color: var(--muted); text-align: center; padding: 1.5rem; }
+
+/* ---------------------------------------------------------------------- */
+/* Footer                                                                  */
+/* ---------------------------------------------------------------------- */
+
+.colophon {
+  text-align: center;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive                                                              */
+/* ---------------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .odometer { grid-template-columns: repeat(2, 1fr); }
+  .control-deck { justify-content: center; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passage .char--current { animation: none; border-bottom-style: solid; }
+  .ribbon-fill { transition: none; }
+}

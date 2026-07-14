@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typewritten — Typing Speed &amp; Accuracy Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead__inner">
+    <h1 class="wordmark">Typewritten</h1>
+    <p class="tagline">a quiet room, a blank page, and a clock that doesn't wait</p>
+  </div>
+  <div class="ribbon-track" aria-hidden="true">
+    <div class="ribbon-fill" id="ribbonFill"></div>
+  </div>
+</div>
+
+<main class="sheet">
+
+  <section class="control-deck" aria-label="Test settings">
+    <div class="control-group">
+      <span class="control-label">Passage</span>
+      <div class="pill-row" id="difficultyPills" role="radiogroup" aria-label="Difficulty">
+        <button class="pill" data-difficulty="easy" role="radio" aria-checked="false">Easy</button>
+        <button class="pill is-active" data-difficulty="medium" role="radio" aria-checked="true">Medium</button>
+        <button class="pill" data-difficulty="hard" role="radio" aria-checked="false">Hard</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Duration</span>
+      <div class="pill-row" id="durationPills" role="radiogroup" aria-label="Duration">
+        <button class="pill" data-duration="30" role="radio" aria-checked="false">30s</button>
+        <button class="pill is-active" data-duration="60" role="radio" aria-checked="true">60s</button>
+        <button class="pill" data-duration="120" role="radio" aria-checked="false">120s</button>
+      </div>
+    </div>
+
+    <button class="btn btn--brass" id="restartBtn" type="button">New passage ↻</button>
+  </section>
+
+  <section class="paper-card" aria-label="Typing area">
+    <div class="paper-card__clip" aria-hidden="true"></div>
+    <p class="passage" id="passage" tabindex="0"></p>
+    <input
+      id="hiddenInput"
+      class="hidden-input"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      aria-label="Type the passage above"
+    />
+    <p class="hint" id="hint">Click the page and start typing to begin the clock.</p>
+  </section>
+
+  <section class="odometer" aria-label="Live results">
+    <div class="odometer__unit">
+      <span class="odometer__value" id="statTime">60</span>
+      <span class="odometer__label">seconds left</span>
+    </div>
+    <div class="odometer__unit">
+      <span class="odometer__value" id="statWpm">0</span>
+      <span class="odometer__label">words / min</span>
+    </div>
+    <div class="odometer__unit">
+      <span class="odometer__value" id="statAccuracy">100%</span>
+      <span class="odometer__label">accuracy</span>
+    </div>
+    <div class="odometer__unit">
+      <span class="odometer__value" id="statErrors">0</span>
+      <span class="odometer__label">errors</span>
+    </div>
+  </section>
+
+  <section class="save-deck" id="saveDeck" hidden aria-label="Save your score">
+    <p class="save-deck__prompt">Test finished. File this result under your name:</p>
+    <form class="save-deck__form" id="saveForm">
+      <input type="text" id="playerName" placeholder="Your name" maxlength="40" required>
+      <button class="btn btn--brass" type="submit">Save to ledger</button>
+    </form>
+    <p class="save-deck__status" id="saveStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="ledger" aria-label="Leaderboard">
+    <div class="ledger__header">
+      <h2>The Ledger</h2>
+      <div class="pill-row" id="leaderboardFilter" role="radiogroup" aria-label="Leaderboard filter">
+        <button class="pill is-active" data-filter="all" role="radio" aria-checked="true">All</button>
+        <button class="pill" data-filter="easy" role="radio" aria-checked="false">Easy</button>
+        <button class="pill" data-filter="medium" role="radio" aria-checked="false">Medium</button>
+        <button class="pill" data-filter="hard" role="radio" aria-checked="false">Hard</button>
+      </div>
+    </div>
+    <table class="ledger__table">
+      <thead>
+        <tr>
+          <th>Typist</th>
+          <th>WPM</th>
+          <th>Accuracy</th>
+          <th>Passage</th>
+          <th>Filed</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody">
+        <tr class="ledger__empty"><td colspan="5">No entries yet — be the first to finish a test.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>Built for an internship demonstration — Flask backend, vanilla JS frontend, SQLite ledger.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
